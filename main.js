@@ -1,9 +1,9 @@
 // main.js (updated)
 import { addTransaction } from './data/dataManager.js';
 import { renderTransactions } from './ui/uiManager.js';
-import { filterTransactionsByType } from './data/filterManager.js';
-import { sortTransactionsByAmount, sortTransactionsByDate } from './data/sortManager.js';
-import { searchTransactionsByQuery } from './data/searchManager.js';
+import { filterTransactionsByType } from './features/filterManager.js';
+import { searchTransactions } from './features/searchManager.js';
+import { sortTransactions } from './features/sortManager.js';
 
 // Event listener for adding a new transaction
 
@@ -39,28 +39,16 @@ document.getElementById('sort-select').addEventListener('change', renderTransact
 // Hint: The renderTransactionsWithFilters function should apply the search, filter, and sort logic together.
 // TODO: Implement renderTransactionsWithFilters function here
 function renderTransactionsWithFilters() {
-    let transactions = getTransactions();s
-
-    const searchQuery = document.getElementById('search-input').value.trim();
-    if (searchQuery) {
-        transactions = searchTransactionsByQuery(transactions, searchQuery);
-    }
-
-    const filterType = document.getElementById('filter-select').value;
-    if (filterType !== 'all') {
-        transactions = filterTransactionsByType(transactions, filterType);
-    }
-
-    const sortOption = document.getElementById('sort-select').value;
-    if (sortOption === 'amount-asc' || sortOption === 'amount-desc') {
-        const order = sortOption.split('-')[1];
-        transactions = sortTransactionsByAmount(transactions, order);
-    } else if (sortOption === 'date-newest' || sortOption === 'date-oldest') {
-        const order = sortOption.split('-')[1];
-        transactions = sortTransactionsByDate(transactions, order);
-    }
-
-    renderTransactions(transactions);
+    // Example hint: Combine filterTransactionsByType(), searchTransactions(), and sortTransactions() here.
+    // Example:
+    // let filteredTransactions = filterTransactionsByType(filter);
+    // filteredTransactions = ... [searchTransactions]
+    // filteredTransactions = ... [sortTransactions]
+    // renderTransactions(filteredTransactions);
+    let filteredTransactions = filterTransactionsByType(document.getElementById('filter-select').value);
+    filteredTransactions = searchTransactions(filteredTransactions, document.getElementById('search-input').value);
+    filteredTransactions = sortTransactions(filteredTransactions, document.getElementById('sort-select').value);
+    renderTransactions(filteredTransactions);
 }
 
-renderTransactionsWithFilters(); // Initial render
+renderTransactions(); // Initial render
